@@ -20,7 +20,7 @@ interface ProductCardProps {
       altText?: string | null;
     }[];
   };
-  mode?: 'sale' | 'rental'; // Display context
+  mode?: 'sale' | 'rental' | 'quote'; // Display context
 }
 
 export function ProductCard({ product, mode = 'sale' }: ProductCardProps) {
@@ -64,6 +64,11 @@ export function ProductCard({ product, mode = 'sale' }: ProductCardProps) {
               For Rent
             </span>
           )}
+          {mode === 'quote' && (
+            <span className="bg-eng-navy text-white text-xs font-semibold px-2 py-1 rounded">
+              Bespoke
+            </span>
+          )}
         </div>
       </div>
 
@@ -78,7 +83,13 @@ export function ProductCard({ product, mode = 'sale' }: ProductCardProps) {
 
         {/* Pricing - context aware */}
         <div className="mt-3">
-          {mode === 'sale' ? (
+          {mode === 'quote' ? (
+            // Quote mode: no prices, show request a quote
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-eng-navy">
+              Request a Quote
+              <span className="text-eng-steel">&rarr;</span>
+            </div>
+          ) : mode === 'sale' ? (
             // Sale mode: show purchase price only
             <div>
               {hasDiscount ? (

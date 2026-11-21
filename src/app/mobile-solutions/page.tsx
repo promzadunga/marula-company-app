@@ -60,14 +60,33 @@ const subcategoryIcons: Record<string, React.ReactNode> = {
   STEEL_STRUCTURES: <Warehouse size={28} />,
 };
 
+const subcategoryImages: Record<string, string> = {
+  FREEZERS: '/engineering/freezer.jpeg',
+  TOILETS: '/engineering/toilet-2.jpeg',
+  CLINICS: '/engineering/structure-2.jpeg',
+  TRAILERS: '/engineering/trailer.jpeg',
+  COLD_ROOMS: '/engineering/freezer.jpeg',
+  ICE: '/engineering/freezer.jpeg',
+  INSULATED_PANELS: '/engineering/structure-1.jpeg',
+  STEEL_STRUCTURES: '/engineering/structure-1.jpeg',
+};
+
+const subcategoryHeroImages: Record<string, string> = {
+  freezers: '/engineering/freezer.jpeg',
+  toilets: '/engineering/toilet-1.jpeg',
+  clinics: '/engineering/structure-2.jpeg',
+  trailers: '/engineering/trailer.jpeg',
+  'cold-rooms': '/engineering/freezer.jpeg',
+  ice: '/engineering/freezer.jpeg',
+  'insulated-panels': '/engineering/structure-1.jpeg',
+  'steel-structures': '/engineering/structure-3.jpeg',
+};
+
 export default async function MobileSolutionsPage() {
   const products = await prisma.product.findMany({
     where: {
       category: 'MOBILE_SOLUTIONS',
       isActive: true,
-      listingType: {
-        in: ['SALE_ONLY', 'SALE_AND_RENTAL'],
-      },
     },
     include: {
       images: {
@@ -147,8 +166,8 @@ export default async function MobileSolutionsPage() {
         {/* Right — photo */}
         <div className="hidden md:block relative min-h-[500px] overflow-hidden">
           <Image
-            src="/mobile.jpeg"
-            alt="Marula Engineering team on site"
+            src="/engineering/facility.jpeg"
+            alt="Marula Company Engineering facility"
             fill
             className="object-cover"
             priority
@@ -180,7 +199,7 @@ export default async function MobileSolutionsPage() {
               </div>
             </div>
             <div className="relative min-h-[250px] overflow-hidden rounded-sm">
-              <Image src="/mobile.jpeg" alt="Workshop facility" fill className="object-cover" />
+              <Image src="/engineering/structure-3.jpeg" alt="Workshop facility" fill className="object-cover" />
             </div>
           </div>
 
@@ -234,16 +253,16 @@ export default async function MobileSolutionsPage() {
           <h2 className="text-2xl font-bold text-eng-navy tracking-wide uppercase mb-8">Our Products &amp; Services</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: <Thermometer size={24} />, title: 'MOBILE FRIDGES', desc: 'Transport and store perishable goods with our robust, energy-efficient mobile fridges.' },
-              { icon: <Bath size={24} />, title: 'MOBILE VIP TOILETS', desc: 'Luxury mobile toilet facilities designed for comfort, hygiene, and convenience.' },
-              { icon: <Building size={24} />, title: 'MOBILE CLINICS', desc: 'Fully equipped mobile clinics bringing healthcare services where they are needed most.' },
-              { icon: <Truck size={24} />, title: 'MOBILE TRAILERS', desc: 'Custom-built trailers for equipment, machinery, and multipurpose use.' },
-              { icon: <Warehouse size={24} />, title: 'STEEL BUILDING STRUCTURES', desc: 'Durable, cost-effective steel structures for industrial, commercial, and agricultural applications.' },
-              { icon: <Hammer size={24} />, title: 'GENERAL STEEL FABRICATION', desc: 'Custom steel fabrication including gates, frames, platforms, tanks, and other steel works.' },
+              { icon: <Thermometer size={24} />, title: 'MOBILE FRIDGES', desc: 'Transport and store perishable goods with our robust, energy-efficient mobile fridges.', image: '/engineering/freezer.jpeg' },
+              { icon: <Bath size={24} />, title: 'MOBILE VIP TOILETS', desc: 'Luxury mobile toilet facilities designed for comfort, hygiene, and convenience.', image: '/engineering/toilet-2.jpeg' },
+              { icon: <Building size={24} />, title: 'MOBILE CLINICS', desc: 'Fully equipped mobile clinics bringing healthcare services where they are needed most.', image: '/engineering/structure-2.jpeg' },
+              { icon: <Truck size={24} />, title: 'MOBILE TRAILERS', desc: 'Custom-built trailers for equipment, machinery, and multipurpose use.', image: '/engineering/trailer.jpeg' },
+              { icon: <Warehouse size={24} />, title: 'STEEL BUILDING STRUCTURES', desc: 'Durable, cost-effective steel structures for industrial, commercial, and agricultural applications.', image: '/engineering/structure-1.jpeg' },
+              { icon: <Hammer size={24} />, title: 'GENERAL STEEL FABRICATION', desc: 'Custom steel fabrication including gates, frames, platforms, tanks, and other steel works.', image: '/engineering/structure-3.jpeg' },
             ].map((service) => (
               <article key={service.title} className="bg-white border border-eng-gray-warm overflow-hidden rounded-sm">
                 <div className="relative h-[180px] bg-eng-gray-warm">
-                  <Image src="/mobile.jpeg" alt={service.title} fill className="object-cover" />
+                  <Image src={service.image} alt={service.title} fill className="object-cover" />
                   <div className="absolute inset-0 bg-eng-navy-deep/40" />
                   <div className="absolute bottom-3 left-3 text-white">{service.icon}</div>
                 </div>
@@ -262,9 +281,19 @@ export default async function MobileSolutionsPage() {
         <div className="max-w-[1200px] mx-auto px-8">
           <h2 className="text-2xl font-bold text-eng-navy tracking-wide uppercase mb-8">Featured Projects</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
-            {Array.from({ length: 9 }).map((_, i) => (
+            {[
+              { src: '/engineering/freezer.jpeg', alt: 'Mobile freezer unit' },
+              { src: '/engineering/toilet-1.jpeg', alt: 'Mobile VIP toilets' },
+              { src: '/engineering/toilet-2.jpeg', alt: 'VIP toilet interior' },
+              { src: '/engineering/trailer.jpeg', alt: 'Custom trailer build' },
+              { src: '/engineering/structure-1.jpeg', alt: 'Steel frame structure' },
+              { src: '/engineering/structure-2.jpeg', alt: 'Modular buildings on site' },
+              { src: '/engineering/structure-3.jpeg', alt: 'Workshop facility' },
+              { src: '/engineering/team.jpeg', alt: 'Engineering team' },
+              { src: '/engineering/freezer.jpeg', alt: 'Cold room unit' },
+            ].map((project, i) => (
               <div key={i} className="relative aspect-[4/3] overflow-hidden rounded-sm">
-                <Image src="/mobile.jpeg" alt={`Project ${i + 1}`} fill className="object-cover" />
+                <Image src={project.src} alt={project.alt} fill className="object-cover" />
                 <div className="absolute inset-0 bg-eng-navy-deep/30" />
               </div>
             ))}
@@ -370,7 +399,7 @@ export default async function MobileSolutionsPage() {
             </div>
             {/* Workshop photo */}
             <div className="relative min-h-[300px] overflow-hidden rounded-sm">
-              <Image src="/mobile.jpeg" alt="Workshop and team" fill className="object-cover" />
+              <Image src="/engineering/structure-3.jpeg" alt="Workshop and team" fill className="object-cover" />
             </div>
           </div>
 
@@ -415,15 +444,26 @@ export default async function MobileSolutionsPage() {
               <Link
                 key={sub.slug}
                 href={`/mobile-solutions/${sub.slug}`}
-                className="group bg-white border border-eng-gray-warm p-6 rounded-sm hover:border-eng-steel transition-colors"
+                className="group bg-white border border-eng-gray-warm rounded-sm overflow-hidden hover:border-eng-steel transition-colors"
               >
-                <div className="w-14 h-14 border-2 border-eng-navy rounded-full flex items-center justify-center text-eng-navy mb-4 group-hover:border-eng-steel group-hover:text-eng-steel transition-colors">
-                  {subcategoryIcons[sub.value] || <Truck size={28} />}
+                <div className="relative h-[160px] overflow-hidden">
+                  <Image
+                    src={subcategoryImages[sub.value] || '/engineering/structure-2.jpeg'}
+                    alt={sub.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-eng-navy-deep/30 group-hover:bg-eng-navy-deep/40 transition-colors" />
+                  <div className="absolute bottom-3 left-3 text-white">
+                    {subcategoryIcons[sub.value] || <Truck size={24} />}
+                  </div>
                 </div>
-                <h3 className="text-xs tracking-[0.15em] text-eng-navy font-bold mb-1">
-                  {sub.name.toUpperCase()}
-                </h3>
-                <p className="text-xs text-eng-gray-mid">View all {sub.name.toLowerCase()}</p>
+                <div className="p-4">
+                  <h3 className="text-xs tracking-[0.15em] text-eng-navy font-bold mb-1">
+                    {sub.name.toUpperCase()}
+                  </h3>
+                  <p className="text-xs text-eng-gray-mid">View all {sub.name.toLowerCase()}</p>
+                </div>
               </Link>
             ))}
           </div>
@@ -434,11 +474,11 @@ export default async function MobileSolutionsPage() {
       <section className="py-16 md:py-24 bg-eng-cream-light">
         <div className="max-w-[1200px] mx-auto px-8">
           <h2 className="text-2xl font-bold text-eng-navy tracking-wide uppercase mb-4">Featured Products</h2>
-          <p className="text-eng-gray-mid mb-10">Our latest mobile engineering products available for purchase.</p>
+          <p className="text-eng-gray-mid mb-10">Our latest mobile engineering products — custom-built to your specifications.</p>
           {products.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} mode="sale" />
+                <ProductCard key={product.id} product={product} mode="quote" />
               ))}
             </div>
           ) : (
@@ -465,7 +505,7 @@ export default async function MobileSolutionsPage() {
               </p>
             </div>
             <div className="relative min-h-[350px] overflow-hidden rounded-sm">
-              <Image src="/mobile.jpeg" alt="The Marula Engineering team" fill className="object-cover" />
+              <Image src="/engineering/team.jpeg" alt="The Marula Engineering team" fill className="object-cover" />
             </div>
           </div>
 
@@ -490,7 +530,7 @@ export default async function MobileSolutionsPage() {
       </section>
 
       {/* ── PAGE 08: LET'S BUILD TOGETHER ── */}
-      <section className="border-t border-eng-gray-warm">
+      <section id="contact" className="border-t border-eng-gray-warm">
         <div className="grid md:grid-cols-2 min-h-[80vh]">
           {/* Left — contact */}
           <div className="py-16 md:py-24 px-8 flex flex-col justify-center bg-white">
@@ -557,7 +597,7 @@ export default async function MobileSolutionsPage() {
               </div>
 
               <div className="relative h-[150px] w-full rounded-sm overflow-hidden">
-                <Image src="/mobile.jpeg" alt="Facility" fill className="object-cover" />
+                <Image src="/engineering/structure-2.jpeg" alt="Facility" fill className="object-cover" />
               </div>
             </div>
           </div>

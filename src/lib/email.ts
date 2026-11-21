@@ -29,6 +29,18 @@ export interface OrderEmailData {
   total: number;
 }
 
+export interface QuoteEmailData {
+  quoteNumber: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  company?: string;
+  productName: string;
+  requirements: string;
+  quantity: number;
+  deliveryLocation?: string;
+}
+
 export interface RentalEmailData {
   orderNumber: string;
   rentalNumber: string;
@@ -321,5 +333,91 @@ export async function sendRentalAdminNotification(data: RentalEmailData) {
     ADMIN_EMAIL,
     `New Rental - ${data.rentalNumber} - ${data.productName}`,
     emailWrapper('New Rental Request', body)
+  );
+}
+
+// ── Quote Emails ────────────────────────────────────────────────────
+
+export async function sendQuoteConfirmation(data: QuoteEmailData) {
+  const body = `
+    <p>Hi ${data.customerName},</p>
+    <p>Thank you for your quote request! We've received it and our team will review your requirements and get back to you shortly.</p>
+
+    <p style="margin:16px 0 4px;font-weight:600;">Quote Reference: ${data.quoteNumber}</p>
+
+    <table width="100%" style="margin:12px 0;font-size:13px;border:1px solid #e5e7eb;border-radius:4px;">
+      <tr style="background:#f9fafb;">
+        <td colspan="2" style="padding:10px 12px;font-weight:600;border-bottom:1px solid #e5e7eb;">${data.productName}</td>
+      </tr>
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Quantity</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.quantity}</td>
+      </tr>
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Requirements</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.requirements}</td>
+      </tr>
+      ${data.deliveryLocation ? `
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Delivery Location</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.deliveryLocation}</td>
+      </tr>` : ''}
+      ${data.company ? `
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Company</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.company}</td>
+      </tr>` : ''}
+    </table>
+
+    <p>Our sales team will prepare a detailed quotation based on your specifications. You can also reach us on WhatsApp for faster communication.</p>
+    <p style="margin:20px 0 0;">If you have any questions, feel free to reply to this email or contact us.</p>
+  `;
+
+  await sendEmail(
+    data.customerEmail,
+    `Quote Request Received - ${data.quoteNumber}`,
+    emailWrapper('Quote Request Received', body)
+  );
+}
+
+export async function sendQuoteAdminNotification(data: QuoteEmailData) {
+  const body = `
+    <p>A new quote request has been submitted.</p>
+
+    <p style="margin:16px 0 4px;font-weight:600;">Quote #${data.quoteNumber}</p>
+
+    <table width="100%" style="margin:8px 0 16px;font-size:13px;">
+      <tr><td style="color:#6b7280;padding:2px 0;">Customer</td><td>${data.customerName}</td></tr>
+      <tr><td style="color:#6b7280;padding:2px 0;">Email</td><td>${data.customerEmail}</td></tr>
+      <tr><td style="color:#6b7280;padding:2px 0;">Phone</td><td>${data.customerPhone}</td></tr>
+      ${data.company ? `<tr><td style="color:#6b7280;padding:2px 0;">Company</td><td>${data.company}</td></tr>` : ''}
+    </table>
+
+    <table width="100%" style="margin:12px 0;font-size:13px;border:1px solid #e5e7eb;border-radius:4px;">
+      <tr style="background:#f9fafb;">
+        <td colspan="2" style="padding:10px 12px;font-weight:600;border-bottom:1px solid #e5e7eb;">${data.productName}</td>
+      </tr>
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Quantity</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.quantity}</td>
+      </tr>
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Requirements</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.requirements}</td>
+      </tr>
+      ${data.deliveryLocation ? `
+      <tr>
+        <td style="padding:6px 12px;color:#6b7280;border-bottom:1px solid #e5e7eb;">Delivery Location</td>
+        <td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">${data.deliveryLocation}</td>
+      </tr>` : ''}
+    </table>
+
+    <p style="margin:16px 0 0;font-weight:600;">Action Required: Review and prepare a quotation for this customer.</p>
+  `;
+
+  await sendEmail(
+    ADMIN_EMAIL,
+    `New Quote Request - ${data.quoteNumber} - ${data.productName}`,
+    emailWrapper('New Quote Request', body)
   );
 }

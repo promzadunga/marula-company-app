@@ -42,6 +42,13 @@ export function generateRentalNumber(): string {
   return `${prefix}${timestamp}${random}`;
 }
 
+export function generateQuoteNumber(): string {
+  const prefix = 'QTE';
+  const timestamp = Date.now().toString().slice(-8);
+  const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+  return `${prefix}${timestamp}${random}`;
+}
+
 export function getStatusColor(status: string): string {
   const colors: Record<string, string> = {
     // Order statuses

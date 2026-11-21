@@ -90,6 +90,17 @@ enum ListingType {
   @@schema("marula")
 }
 
+enum QuoteStatus {
+  PENDING           // Quote request submitted
+  REVIEWED          // Admin has reviewed the request
+  QUOTED            // Quote sent to customer
+  ACCEPTED          // Customer accepted the quote
+  REJECTED          // Customer rejected the quote
+  EXPIRED           // Quote expired
+
+  @@schema("marula")
+}
+
 // ============================================
 // USER & AUTH MODELS
 // ============================================
@@ -115,6 +126,7 @@ model User {
   sessions      Session[]
   orders        Order[]
   rentals       Rental[]
+  quotes        Quote[]
 
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
@@ -212,6 +224,7 @@ model Product {
   variants        ProductVariant[]
   orderItems      OrderItem[]
   rentals         Rental[]
+  quotes          Quote[]
 
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
@@ -442,5 +455,49 @@ model Settings {
   updatedAt DateTime @updatedAt
 
   @@map("settings")
+  @@schema("marula")
+}
+
+// ============================================
+// QUOTE MODEL (Bespoke Mobile Solutions)
+// ============================================
+
+model Quote {
+  id                String        @id @default(cuid())
+  quoteNumber       String        @unique
+  status            QuoteStatus   @default(PENDING)
+
+  // Product reference
+  productId         String?
+  product           Product?      @relation(fields: [productId], references: [id])
+  productName       String        // Snapshot at time of request
+
+  // Customer info (supports guest quotes)
+  userId            String?
+  user              User?         @relation(fields: [userId], references: [id])
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  company           String?
+
+  // Quote details
+  requirements      String        @db.Text
+  quantity          Int           @default(1)
+  deliveryLocation  String?
+  notes             String?       @db.Text
+
+  // Admin response
+  quotedPrice       Float?
+  adminNotes        String?       @db.Text
+  quotedAt          DateTime?
+  validUntil        DateTime?
+
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([productId])
+  @@index([status])
+  @@index([customerEmail])
+  @@map("quotes")
   @@schema("marula")
 }

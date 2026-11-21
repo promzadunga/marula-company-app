@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { ImageGallery } from '@/components/product/ImageGallery';
 import { ArrowLeft, Truck, Shield, Calendar } from 'lucide-react';
 import { ProductPurchaseSection } from '@/components/product/ProductPurchaseSection';
+import { QuoteRequestSection } from '@/components/product/QuoteRequestSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,19 +50,22 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
-  // If product is RENTAL_ONLY, redirect to rental page
-  if (product.listingType === 'RENTAL_ONLY') {
+  // If product is RENTAL_ONLY and NOT Mobile Solutions, redirect to rental page
+  // Mobile Solutions products show the quote form instead
+  if (product.listingType === 'RENTAL_ONLY' && product.category !== 'MOBILE_SOLUTIONS') {
     redirect(`/rentals/${product.slug}`);
   }
 
-  const categoryPath = product.category === 'MOBILE_SOLUTIONS' ? '/mobile-solutions' : '/marula-oil';
-  const categoryName = product.category === 'MOBILE_SOLUTIONS' ? 'Mobile Solutions' : 'Marula Oil';
+  const isMobileSolutions = product.category === 'MOBILE_SOLUTIONS';
+  const categoryPath = isMobileSolutions ? '/mobile-solutions' : '/marula-oil';
+  const categoryName = isMobileSolutions ? 'Mobile Solutions' : 'Marula Oil';
   const isAlsoRentable = product.listingType === 'SALE_AND_RENTAL';
-  const hasVariants = product.variants.length > 0;
 
-  // Check if product or any variant has discount
-  const hasAnyDiscount = (product.salePrice && product.salePrice < product.price) ||
-    product.variants.some(v => v.salePrice && v.salePrice < v.price);
+  // Check if product or any variant has discount (not shown for Mobile Solutions)
+  const hasAnyDiscount = !isMobileSolutions && (
+    (product.salePrice && product.salePrice < product.price) ||
+    product.variants.some(v => v.salePrice && v.salePrice < v.price)
+  );
 
   return (
     <div className="bg-brown-50 min-h-screen">
@@ -99,42 +103,53 @@ export default async function ProductDetailPage({ params }: Props) {
               </h1>
             </div>
 
-            {/* Pricing & Variants & Add to Cart */}
-            <ProductPurchaseSection
-              product={{
-                id: product.id,
-                name: product.name,
-                price: product.price,
-                salePrice: product.salePrice,
-                stockQuantity: product.stockQuantity,
-                image: product.images[0]?.url,
-              }}
-              variants={product.variants.map(v => ({
-                id: v.id,
-                name: v.name,
-                price: v.price,
-                salePrice: v.salePrice,
-                stockQuantity: v.stockQuantity,
-              }))}
-            />
+            {/* Quote form for Mobile Solutions, Purchase section for others */}
+            {isMobileSolutions ? (
+              <QuoteRequestSection
+                product={{
+                  id: product.id,
+                  name: product.name,
+                }}
+              />
+            ) : (
+              <>
+                <ProductPurchaseSection
+                  product={{
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    salePrice: product.salePrice,
+                    stockQuantity: product.stockQuantity,
+                    image: product.images[0]?.url,
+                  }}
+                  variants={product.variants.map(v => ({
+                    id: v.id,
+                    name: v.name,
+                    price: v.price,
+                    salePrice: v.salePrice,
+                    stockQuantity: v.stockQuantity,
+                  }))}
+                />
 
-            {/* Also available for rental */}
-            {isAlsoRentable && (
-              <div className="bg-primary-50 rounded-lg p-4 border border-primary-100">
-                <p className="text-brown-900 flex items-center gap-2">
-                  <Calendar size={20} className="text-primary-500" />
-                  <span className="font-medium">Also available for rent!</span>
-                </p>
-                <p className="text-brown-600 text-sm mt-1">
-                  Need this for a shorter period? Check out our rental options.
-                </p>
-                <Link
-                  href={`/rentals/${product.slug}`}
-                  className="inline-block mt-2 text-primary-600 font-medium hover:underline"
-                >
-                  View rental options →
-                </Link>
-              </div>
+                {/* Also available for rental */}
+                {isAlsoRentable && (
+                  <div className="bg-primary-50 rounded-lg p-4 border border-primary-100">
+                    <p className="text-brown-900 flex items-center gap-2">
+                      <Calendar size={20} className="text-primary-500" />
+                      <span className="font-medium">Also available for rent!</span>
+                    </p>
+                    <p className="text-brown-600 text-sm mt-1">
+                      Need this for a shorter period? Check out our rental options.
+                    </p>
+                    <Link
+                      href={`/rentals/${product.slug}`}
+                      className="inline-block mt-2 text-primary-600 font-medium hover:underline"
+                    >
+                      View rental options →
+                    </Link>
+                  </div>
+                )}
+              </>
             )}
 
             {/* Description */}

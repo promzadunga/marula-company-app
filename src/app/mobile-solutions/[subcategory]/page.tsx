@@ -24,6 +24,17 @@ const subcategoryMap: Record<string, ProductSubcategory> = {
   'steel-structures': 'STEEL_STRUCTURES',
 };
 
+const subcategoryHeroImages: Record<string, string> = {
+  freezers: '/engineering/freezer.jpeg',
+  toilets: '/engineering/toilet-1.jpeg',
+  clinics: '/engineering/structure-2.jpeg',
+  trailers: '/engineering/trailer.jpeg',
+  'cold-rooms': '/engineering/freezer.jpeg',
+  ice: '/engineering/freezer.jpeg',
+  'insulated-panels': '/engineering/structure-1.jpeg',
+  'steel-structures': '/engineering/structure-3.jpeg',
+};
+
 export async function generateStaticParams() {
   return categories.MOBILE_SOLUTIONS.subcategories.map((sub) => ({
     subcategory: sub.slug,
@@ -60,50 +71,52 @@ export default async function MobileSolutionsSubcategoryPage({ params }: Props) 
     ],
   });
 
+  const heroImage = subcategoryHeroImages[subcategory] || '/engineering/structure-2.jpeg';
+
   return (
     <div>
       {/* Header */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <Image
-          src="/mobile.jpeg"
-          alt="Mobile solutions background"
+          src={heroImage}
+          alt={subcategoryInfo?.name || 'Mobile solutions'}
           fill
           className="absolute inset-0 object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brown-900/90 via-brown-900/80 to-brown-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-eng-navy-deep/90 via-eng-navy-deep/80 to-eng-navy-deep/60" />
         <div className="container mx-auto px-4 relative z-10">
           <Link
             href="/mobile-solutions"
-            className="inline-flex items-center gap-2 text-brown-300 hover:text-primary-400 mb-4 transition"
+            className="inline-flex items-center gap-2 text-eng-cream/70 hover:text-white mb-4 transition"
           >
             <ArrowLeft size={20} />
             Back to Mobile Solutions
           </Link>
           <h1 className="text-4xl font-bold">{subcategoryInfo?.name || 'Products'}</h1>
-          <p className="text-brown-300 mt-2">
-            Browse our selection of mobile {subcategory}
+          <p className="text-eng-cream/70 mt-2">
+            Custom-built {subcategoryInfo?.name.toLowerCase() || subcategory} tailored to your requirements
           </p>
         </div>
       </section>
 
       {/* Products */}
-      <section className="py-12 bg-brown-50">
+      <section className="py-12 bg-eng-cream-light">
         <div className="container mx-auto px-4">
           {products.length > 0 ? (
             <>
-              <p className="text-brown-600 mb-6">{products.length} products found</p>
+              <p className="text-eng-steel mb-6">{products.length} products found</p>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} mode="quote" />
                 ))}
               </div>
             </>
           ) : (
             <div className="text-center py-12">
-              <p className="text-brown-500 mb-4">No products available in this category yet.</p>
+              <p className="text-eng-steel mb-4">No products available in this category yet.</p>
               <Link
                 href="/mobile-solutions"
-                className="text-primary-500 hover:text-primary-600 font-medium"
+                className="text-eng-navy hover:text-eng-steel font-medium"
               >
                 Browse all mobile solutions
               </Link>

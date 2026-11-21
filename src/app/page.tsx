@@ -34,6 +34,7 @@ async function getRecentProducts() {
     price: p.price,
     salePrice: p.salePrice,
     listingType: p.listingType,
+    category: p.category,
     images: p.images,
   }));
 }
@@ -109,7 +110,7 @@ export default async function HomePage() {
             >
               <div className="aspect-[4/3] relative">
                 <Image
-                  src="/mobile.jpeg"
+                  src="/engineering/freezer.jpeg"
                   alt="Engineering - Mobile fridges, toilets and clinics"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"

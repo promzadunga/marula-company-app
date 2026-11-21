@@ -15,6 +15,7 @@ interface Product {
   price: number;
   salePrice: number | null;
   listingType?: ListingType;
+  category?: string;
   images: { url: string }[];
 }
 
@@ -117,8 +118,9 @@ export function ProductSlider({ products, title, subtitle }: ProductSliderProps)
           >
             {products.map((product) => {
               const primaryImage = product.images[0];
-              const hasDiscount = product.salePrice && product.salePrice < product.price;
-              const isRentable = product.listingType === 'RENTAL_ONLY' || product.listingType === 'SALE_AND_RENTAL';
+              const isMobileSolutions = product.category === 'MOBILE_SOLUTIONS';
+              const hasDiscount = !isMobileSolutions && product.salePrice && product.salePrice < product.price;
+              const isRentable = !isMobileSolutions && (product.listingType === 'RENTAL_ONLY' || product.listingType === 'SALE_AND_RENTAL');
 
               return (
                 <Link
@@ -144,6 +146,11 @@ export function ProductSlider({ products, title, subtitle }: ProductSliderProps)
                       )}
                       {/* Badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-2">
+                        {isMobileSolutions && (
+                          <span className="px-2 py-1 bg-eng-navy text-white text-xs font-medium rounded">
+                            Bespoke
+                          </span>
+                        )}
                         {hasDiscount && (
                           <span className="px-2 py-1 bg-red-500 text-white text-xs font-medium rounded">
                             Sale
@@ -166,7 +173,11 @@ export function ProductSlider({ products, title, subtitle }: ProductSliderProps)
                         {product.description}
                       </p>
                       <div className="mt-3 flex items-center gap-2">
-                        {hasDiscount ? (
+                        {isMobileSolutions ? (
+                          <span className="text-sm font-semibold text-eng-navy">
+                            Request a Quote &rarr;
+                          </span>
+                        ) : hasDiscount ? (
                           <>
                             <span className="text-lg font-bold text-primary-500">
                               {formatCurrency(product.salePrice!)}
