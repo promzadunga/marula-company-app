@@ -97,6 +97,14 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      // Reject Mobile Solutions products — they must use the quote system
+      if (product.category === 'MOBILE_SOLUTIONS') {
+        return NextResponse.json(
+          { error: `${item.name} is a bespoke product. Please use the quote request system instead.` },
+          { status: 400 }
+        );
+      }
+
       // Check stock
       if (item.variantId && product.variants && product.variants.length > 0) {
         const variant = product.variants[0];
