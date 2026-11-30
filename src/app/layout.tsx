@@ -19,12 +19,13 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
     ],
+    shortcut: '/favicon.ico',
     apple: '/apple-icon.png',
   },
-  manifest: '/site.webmanifest',
 };
 
 export default function RootLayout({
@@ -34,6 +35,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="manifest" href="/site.webmanifest" />
+      </head>
       <body className={poppins.className}>
         <AuthProvider>
           <CartProvider>
