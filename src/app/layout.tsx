@@ -17,6 +17,14 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: `The Marula Company - Mobile Solutions & Marula Oil`,
   description: siteConfig.description,
+  icons: {
+    icon: [
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/apple-icon.png',
+  },
+  manifest: '/site.webmanifest',
 };
 
 export default function RootLayout({
